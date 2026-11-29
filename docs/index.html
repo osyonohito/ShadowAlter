@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShadowAlter</title>
+<style>
+/* VOICE: 一昔前の個人サイト。飾らず、管理人の手書きのお知らせ。
+   IDEA: 2000年代の個人ホームページ（左のメニュー、更新履歴、リンクフリーの一言）。
+   PICTURE: 題字の枠と、青い下線リンクの並ぶメニュー。絵は使わない（公式の絵は使わない方針）。
+   COLOUR and TYPE: 生成りの地に紺の枠、リンクは昔の青と紫。MS Pゴシック系の等幅でない地の文。
+   LAYOUT: 中央寄せ 760px の箱。左にメニュー、右に本文。狭い画面では縦に積む。 */
+:root{color-scheme:light;--bg:#f4f1e8;--box:#fffdf6;--ink:#222;--line:#2b3a67;--link:#0000ee;--visited:#551a8b;--soft:#e8e3d3;--red:#c00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 "MS PGothic","ＭＳ Ｐゴシック","Osaka","Hiragino Kaku Gothic ProN",sans-serif;overflow-x:clip}
+a{color:var(--link)}a:visited{color:var(--visited)}a:focus-visible{outline:2px dotted var(--red);outline-offset:2px}
+.wrap{max-width:760px;margin:16px auto;background:var(--box);border:3px double var(--line)}
+header{text-align:center;padding:18px 12px 10px;border-bottom:3px double var(--line);background:linear-gradient(#fffdf6,#efe9d6)}
+h1{margin:0;font:700 34px/1.1 "Times New Roman",Georgia,serif;letter-spacing:.04em;color:var(--line)}
+.sub{margin:6px 0 0;font-size:13px}
+.lang{font-size:13px;margin-top:8px}
+.cols{display:grid;grid-template-columns:150px minmax(0,1fr)}
+nav{border-right:1px solid var(--line);padding:12px 10px;background:var(--soft);font-size:14px}
+nav b{display:block;margin-bottom:4px}
+nav ul{margin:0 0 14px;padding-left:1.2em}
+nav li{margin:2px 0}
+main{padding:12px 18px 20px}
+h2{font-size:17px;margin:22px 0 8px;padding:2px 6px;border-left:6px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+h2:first-child{margin-top:4px}
+h3{font-size:15px;margin:14px 0 4px}
+p{margin:6px 0}
+.note{border:1px dashed var(--line);background:#fff;padding:6px 10px;margin:10px 0;font-size:14px}
+.red{color:var(--red);font-weight:700}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0}
+th,td{border:1px solid #999;padding:4px 6px;text-align:left;vertical-align:top}
+th{background:var(--soft);white-space:nowrap;width:7em}
+dl{margin:6px 0}dt{font-weight:700;margin-top:10px}dt::before{content:"Q. ";color:var(--line)}dd{margin:2px 0 0 1.4em}dd::before{content:"A. ";font-weight:700;color:var(--red)}
+ol{padding-left:1.6em}
+hr{border:0;border-top:1px dotted var(--line);margin:18px 0}
+footer{border-top:3px double var(--line);text-align:center;font-size:12px;padding:8px}
+.en{display:none}
+:root.show-en .ja{display:none}:root.show-en .en{display:block}:root.show-en span.en{display:inline}
+.blink{animation:b 1.2s steps(2,start) infinite}@keyframes b{to{visibility:hidden}}
+@media(prefers-reduced-motion:reduce){.blink{animation:none}}
+@media(max-width:600px){.wrap{margin:0;border-width:0 0 3px}.cols{grid-template-columns:minmax(0,1fr)}nav{border-right:0;border-bottom:1px solid var(--line)}nav ul{display:flex;flex-wrap:wrap;gap:2px 14px;padding-left:0;list-style:none}h1{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>ShadowAlter</h1>
+  <p class="sub ja">サービスを終了した旧作 Shadowverse を、もう一度遊べるようにする個人プロジェクトです。</p>
+  <p class="sub en">A personal project to make the original Shadowverse playable again.</p>
+  <p class="lang"><a href="#ja" id="toJa">日本語</a> ｜ <a href="#en" id="toEn">English</a></p>
+</header>
+
+<div class="cols">
+<nav>
+  <b class="ja">メニュー</b><b class="en">Menu</b>
+  <ul>
+    <li><a href="#about"><span class="ja">はじめに</span><span class="en">About</span></a></li>
+    <li><a href="#download"><span class="ja">ダウンロード</span><span class="en">Download</span></a></li>
+    <li><a href="#howto"><span class="ja">遊び方</span><span class="en">How to play</span></a></li>
+    <li><a href="#faq"><span class="ja">よくある質問</span><span class="en">FAQ</span></a></li>
+    <li><a href="#report"><span class="ja">不具合の報告</span><span class="en">Bug reports</span></a></li>
+    <li><a href="#rules"><span class="ja">お約束</span><span class="en">Rules</span></a></li>
+    <li><a href="#log"><span class="ja">更新履歴</span><span class="en">Updates</span></a></li>
+    <li><a href="#contact"><span class="ja">連絡先</span><span class="en">Contact</span></a></li>
+  </ul>
+  <b class="ja">リンク</b><b class="en">Links</b>
+  <ul>
+    <li><a href="https://github.com/osyonohito/ShadowAlter">GitHub</a></li>
+  </ul>
+</nav>
+
+<main>
+<!-- ===== 日本語 ===== -->
+<div class="ja">
+  <h2 id="about">はじめに</h2>
+  <p>ShadowAlter（シャドウオルター）は、サービスを終了した旧作 Shadowverse を、もう一度動く形にするためのプロジェクトです。</p>
+  <p><b>個人が無償で</b>運営しています。寄付は受け付けていません。公式（Cygames）とは関係ありません。</p>
+  <div class="note"><span class="blink">■</span> 遊ぶには、お手元に <b>Steam 版または DMM 版の旧作 Shadowverse</b> が入っている必要があります。ShadowAlter は公式のクライアントを書き換えずに、起動するときだけ接続先などを切り替えます。</div>
+
+  <h2 id="download">ダウンロード</h2>
+  <p>ランチャー（ShadowAlter.exe）は GitHub で配布しています。</p>
+  <p style="font-size:17px">→ <a href="https://github.com/osyonohito/ShadowAlter/releases/latest"><b>最新版をダウンロード</b></a></p>
+  <p>ランチャーは起動のたびに自動で新しい版になります。</p>
+  <table>
+    <tr><th>対応</th><td>Windows（64bit）</td></tr>
+    <tr><th>必要なもの</th><td>Steam 版または DMM 版の旧作 Shadowverse</td></tr>
+    <tr><th>初回</th><td>ゲームのデータの準備に時間がかかります（環境によっては数時間）</td></tr>
+  </table>
+
+  <h2 id="howto">遊び方</h2>
+  <ol>
+    <li>旧作 Shadowverse（Steam 版か DMM 版）が入っていることを確かめます。</li>
+    <li>ShadowAlter.exe を好きな場所に置いて、ダブルクリックします。</li>
+    <li>初回はゲームのデータの準備とダウンロードがあります。終わるまでお待ちください。</li>
+    <li>ゲームが起動したら、いつもどおり遊べます。</li>
+  </ol>
+  <p>遊べるもの：ソロ、CPU 対戦、ルームマッチ、フリーマッチなど。</p>
+
+  <h2 id="faq">よくある質問</h2>
+  <dl>
+    <dt>最初のダウンロードが 99.9% で止まりました。</dt>
+    <dd>一度ゲームを閉じて、もう一度起動してください。続きから再開できます。</dd>
+    <dt>ダウンロードがとても遅いです。</dt>
+    <dd>データは日本のサーバーから送っています。海外からだと時間がかかります。気長にお待ちください。</dd>
+    <dt>ゲームの中で言語を変えてもいいですか？</dt>
+    <dd>言語の切り替えはまだ確かめていません。切り替えると、その言語のデータを大量にダウンロードし直すことがあるので、<b>あまり切り替えない方がよい</b>です。</dd>
+    <dt>フリーマッチで「エラーコード3001」が出ます。</dt>
+    <dd>リサージェントのカードが入ったデッキは、フリーマッチでは使えないようにしています。ほかのデッキでお試しください。</dd>
+    <dt>対戦中に相手と盤面が食い違いました。</dt>
+    <dd>まだ直しきれていない不具合です。少しずつ直しています。起きた日時を<a href="#report">報告</a>していただけると助かります。</dd>
+  </dl>
+
+  <h2 id="report">不具合の報告</h2>
+  <p><a href="https://github.com/osyonohito/ShadowAlter/issues">GitHub の Issues</a> か、<a href="#contact">メール</a>でお願いします。<b>起きた日時</b>と、<b>何をしたときに起きたか</b>を書いていただけると、こちらの記録から調べられます。</p>
+  <div class="note">一人で無償でやっているので、対応できるのは<b>遊べなくなる不具合</b>（起動しない、対戦がずれる、落ちる など）が中心です。<br>元のゲームの仕様や、普段は触らない操作で起きることには、対応できないことがあります。ご了承ください。</div>
+
+  <h2 id="rules">お約束</h2>
+  <ul>
+    <li>ゲームの権利は Cygames にあります。権利者から申し立てがあった場合は、プロジェクトを終了します。</li>
+    <li>公式のクライアントのファイルは配布していません。ランチャーは、ほかの場所に置き直さず、このページのリンクを案内してください。</li>
+  </ul>
+</div>
+
+<!-- ===== English ===== -->
+<div class="en">
+  <h2 id="about-en">About</h2>
+  <p>ShadowAlter is a project to make the original Shadowverse, whose service has ended, playable again.</p>
+  <p>It is run <b>by one person, for free</b>. No donations are accepted. It is not affiliated with Cygames.</p>
+  <div class="note"><span class="blink">■</span> You need the <b>original Shadowverse (Steam or DMM version)</b> installed. ShadowAlter does not modify the official client; it only redirects the connection when the game starts.</div>
+
+  <h2 id="download-en">Download</h2>
+  <p>The launcher (ShadowAlter.exe) is distributed on GitHub.</p>
+  <p style="font-size:17px">→ <a href="https://github.com/osyonohito/ShadowAlter/releases/latest"><b>Download the latest version</b></a></p>
+  <p>The launcher updates itself automatically every time it starts.</p>
+  <table>
+    <tr><th>Platform</th><td>Windows (64-bit)</td></tr>
+    <tr><th>Required</th><td>Original Shadowverse (Steam or DMM version)</td></tr>
+    <tr><th>First run</th><td>Preparing game data takes a while (can be hours, depending on your connection)</td></tr>
+  </table>
+
+  <h2 id="howto-en">How to play</h2>
+  <ol>
+    <li>Make sure the original Shadowverse (Steam or DMM) is installed.</li>
+    <li>Put ShadowAlter.exe anywhere and double-click it.</li>
+    <li>On the first run, the game data is prepared and downloaded. Please wait until it finishes.</li>
+    <li>Once the game starts, play as usual.</li>
+  </ol>
+  <p>Available: solo, practice against the CPU, room match, free match and more.</p>
+
+  <h2 id="faq-en">FAQ</h2>
+  <dl>
+    <dt>The first download stopped at 99.9%.</dt>
+    <dd>Close the game and start it again. The download resumes where it left off.</dd>
+    <dt>The download is very slow.</dt>
+    <dd>The data is sent from a server in Japan, so it can take a long time from overseas. Please be patient.</dd>
+    <dt>Can I change the language in the game?</dt>
+    <dd>Language switching hasn't been tested yet. Switching may re-download a large amount of data for that language, so <b>it's best not to switch it much</b>.</dd>
+    <dt>I get "Error code 3001" in free match.</dt>
+    <dd>Decks containing Resurgent cards can't be used in free match. Please try another deck.</dd>
+    <dt>The board didn't match my opponent's during a match.</dt>
+    <dd>This is a known issue that is being fixed little by little. Please <a href="#report">report</a> the date and time it happened.</dd>
+  </dl>
+
+  <h2 id="report-en">Bug reports</h2>
+  <p>Please use <a href="https://github.com/osyonohito/ShadowAlter/issues">GitHub Issues</a> or <a href="#contact">email</a>. Including <b>when it happened</b> and <b>what you were doing</b> lets me look it up in the server logs.</p>
+  <div class="note">This is a one-person, unpaid project, so I mainly handle <b>problems that stop you from playing</b> (won't start, board mismatch, crashes, etc.).<br>Behavior of the original game, or things caused by unusual operations, may not be addressed. Thank you for understanding.</div>
+
+  <h2 id="rules-en">Rules</h2>
+  <ul>
+    <li>All rights to the game belong to Cygames. If the rights holder objects, the project will be shut down.</li>
+    <li>Official client files are not distributed. Please don't re-upload the launcher elsewhere; share a link to this page instead.</li>
+  </ul>
+</div>
+
+<!-- ===== 共通 ===== -->
+<h2 id="log"><span class="ja">更新履歴</span><span class="en">Updates</span></h2>
+<table>
+  <tr><th>2026/11/29</th><td><span class="ja">対戦の同期の修正（条件の判定、疾走の付与、コストのずれ）。ホームページを作りました。</span><span class="en">Fixed several match sync issues (condition checks, Storm grants, cost mismatches). Opened this page.</span></td></tr>
+  <tr><th>2026/11/24</th><td><span class="ja">ナーフされたカードの一部を、ナーフ前の能力に戻しました。</span><span class="en">Reverted some nerfed cards to their pre-nerf abilities.</span></td></tr>
+</table>
+
+<h2 id="contact"><span class="ja">連絡先</span><span class="en">Contact</span></h2>
+<table>
+  <tr><th>GitHub</th><td><a href="https://github.com/osyonohito/ShadowAlter">github.com/osyonohito/ShadowAlter</a></td></tr>
+  <tr><th>Mail</th><td>shadowalter.dev@gmail.com</td></tr>
+</table>
+<p class="ja" style="font-size:13px">リンクはご自由にどうぞ。</p>
+<p class="en" style="font-size:13px">Feel free to link to this page.</p>
+</main>
+</div>
+
+<footer>ShadowAlter ／ <span class="ja">個人による非公式プロジェクトです</span><span class="en">An unofficial personal project</span><br>Shadowverse &copy; Cygames, Inc.</footer>
+</div>
+<script>
+{
+  const root=document.documentElement;
+  const setLang=en=>{root.classList.toggle('show-en',en);root.lang=en?'en':'ja'};
+  const fromHash=()=>{const h=location.hash.slice(1);if(h==='en'||h.endsWith('-en'))setLang(true);else if(h==='ja')setLang(false)};
+  let pref=null;try{pref=localStorage.getItem('sa-lang')}catch(e){}
+  if(pref==='en'||(!pref&&!location.hash&&!/^ja/.test(navigator.language||'')))setLang(true);
+  fromHash();
+  addEventListener('hashchange',fromHash);
+  document.getElementById('toEn').addEventListener('click',()=>{try{localStorage.setItem('sa-lang','en')}catch(e){}});
+  document.getElementById('toJa').addEventListener('click',()=>{try{localStorage.setItem('sa-lang','ja')}catch(e){}});
+  // In English mode, menu links jump to the English sections.
+  document.querySelectorAll('nav a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{
+    if(!root.classList.contains('show-en'))return;
+    const id=a.getAttribute('href').slice(1);
+    const t=document.getElementById(id+'-en');
+    if(t){ev.preventDefault();t.scrollIntoView();}
+  }));
+}
+</script>
+</body>
+</html>
